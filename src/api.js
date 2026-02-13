@@ -1,4 +1,6 @@
-const BASE_URL = "https://private-knowledge-qa-backend.onrender.com";
+const BASE_URL =
+  process.env.REACT_APP_BACKEND_URL ||
+  "https://private-knowledge-qa-backend.onrender.com";
 
 export async function uploadDocument(name, content) {
   const res = await fetch(`${BASE_URL}/documents`, {
@@ -26,4 +28,5 @@ export async function askQuestion(question) {
 export async function checkStatus() {
   const res = await fetch(`${BASE_URL}/status`);
   return res.json();
+
 }
